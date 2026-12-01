@@ -1,0 +1,47 @@
+# ChatGPT Pulse AI v9
+Independent NextLeap Product Management Fellowship project, not affiliated with OpenAI.
+
+## Objective
+Migrate the feedback workflow to ChatGPT, the product selected in Milestone 1 (mobile voice input adoption in India). The workflow evaluates product-wide feedback rather than presupposing a voice-specific problem. It does not infer adoption metrics from reviews.
+
+## Run
+Open `index.html` for offline mode, or use Node.js 20+ and `npm start`, then visit http://localhost:8080. No npm dependencies are required. Click Analyze reviews for the deterministic baseline. Upload a CSV with `date` (YYYY-MM-DD) and `review_text`; optional fields `review_id`, `rating`, `source_url`, `source_type`, `context_summary`, `text_status`. Use only actual user feedback. Date range defaults to the assignment snapshot, 1 Dec 2026, trailing 12 weeks. The included dataset uses the trailing 12-week window.
+
+## Data provenance and limits
+`data/reviews.csv` contains **455 eligible user-supplied Play Store records**. Import audit: 474 dated entries; 18 older than the window, one non-feedback image prompt excluded, zero exact normalized text duplicates. Date window: 8 Sep–1 Dec 2026; observed dates 18 Sep–30 Nov. 448 records in November, four in September and three in October. This is a convenience sample, not representative or geographically verified. Reviewer names are omitted, star ratings absent from source remain blank, original copied text preserved (some reviews appear truncated). `source_line` references the one-based text line in the supplied source file. Source URLs point to the listing, not unique review pages. No independent verification of each copied review. The import script reproduces the cleaning when given the original pasted text. No Groww or prior mixed-source excerpts are used.
+
+To collect up to 300 original Google Play reviews on an internet-connected computer:
+
+```sh
+python -m pip install google-play-scraper
+python scripts/collect_reviews.py --end 2026-12-01 --weeks 12 --max 5000 --target 300
+```
+
+Upload `data/chatgpt_full_reviews.csv`. The collector scans newest reviews and samples across the collected date range. Check coverage before submission; very high review volume can require a much higher scan cap. The live model endpoint supports up to 500 reviews per run. Collection was not executed here. Alternatively paste/export the Play Store reviews manually, retaining dates and original wording. Do not invent ratings or reviews. Remove private contact details and user identifiers before sharing externally.
+
+## Intelligence and fee issue
+Five bounded categories: Subscription & billing, Voice & conversation, Limits & chat continuity, App reliability & support, Response quality & features. Exclusive rule priority, exact counts, extractive quotes, date filtering and deduplication. Local baseline uses deterministic rules (not an LLM); live mode calls Groq or Ollama in batches and requires a valid label for every record. The fee detector ranks four source-verified candidate issues by the number of distinct reviews matching explicit evidence rules. The strongest in this dataset is **ChatGPT Plus monthly subscription fee — included usage versus unlimited access** (C268, C319, C373); Work credit prompts (C086, C142), duplicate subscriptions (C055), and renewal after cancellation (C217) are compared rather than assumed. Three reports are a recurring signal, not proof of widespread confusion or a billing error. The rule catalog requires explicit paid Plus status, a usage limit, and wording indicating an expectation gap; generic price complaints and technical defects alone are not enough. Candidate counts can overlap and do not estimate population prevalence. The detector abstains if no candidate has two distinct matching records. Live LLM mode classifies themes, while the auditable fee ranking remains deterministic and can be extended with verified rules. Product pulse is capped at 250 words and exactly 3 action ideas; fee explainer has 6 bullets, 2 official links and a checked date. Catalog verified Dec 1, 2026. Voice feedback is a secondary signal, not a measurement of adoption in India.
+
+## Approval and tool execution
+The institute allows function-calling or simulated approval. This is a function-based orchestration implementation, **not a standards-compliant MCP server**. After report generation, review both outputs. Choose Simulation for local append-only notes and unsent draft objects (browser storage). Choose live Google Docs & Gmail to prepare a one-time server token tied to the exact report. The server does not call either write API until the approval request. Rejection revokes the token; changing inputs invalidates it locally and attempts server revocation. A used/expired token cannot execute again. Docs appends at the end of the document, Gmail creates a draft without recipients; no send route. If a partial error occurs, inspect the real accounts before retrying. Re-running a new approved report can create another entry; no cross-process exactly-once guarantee. Do not expose this local server with personal credentials to the public internet.
+
+## Live configuration
+See `LIVE-SETUP.md`. The setup uses Desktop OAuth with PKCE and short-lived credentials stored in process memory. It checks document access without writing. The AI uses Ollama or Groq; no API keys included. Live external actions have not been executed or verified in this environment. Google connectors in ChatGPT do not authorize the standalone application. No secrets should be pasted into chat or committed.
+
+## Deliverables
+- `data/reviews.csv`: 455 eligible user-supplied Play Store records.
+- `deliverables/weekly-product-pulse.md`, `fee-explainer.md`: baseline reports.
+- `deliverables/theme-assignments.csv`, `fee-evidence.csv`, `fee-candidate-comparison.csv`: traceable analysis.
+- `deliverables/notes-entry-preview.json`, `email-draft-preview.txt`, `.eml`: previews only, not actual external receipts.
+- `deliverables/sources.md`: six source URLs.
+- `deliverables/test-results.txt`, `compliance-audit.md`: validation and outstanding requirements.
+
+## Tests and submission
+Run `npm test`. Tests cover CSV, review count, exact quotes, fee threshold, report limits, invalid fee rejection, approval and OAuth, plus mocked LLM and Google requests. Tests are not actual live inference or external writes. For public deployment use static GitHub Pages for offline demo only; full live mode requires an authenticated backend designed for public access and safe OAuth, which is not provided by this local-only server. Alternatively the institute accepts a <=3 minute demo video as prototype evidence (submission form may still require a hosted URL). Record: load supplied CSV → run live model → show top themes and evidence → review outputs → reject → rerun → approve live actions → verify actual Doc and Gmail draft. Replace previews with actual results. No GitHub or public URL has been created here.
+
+## Google-only integration test (v8)
+
+If AI configuration is deferred, run `npm run setup:google` with your Desktop OAuth JSON and document URL. Use baseline analysis, preview the output, select live Google mode, and explicitly approve before any append/draft. This does not count as live LLM verification. Actual account authorization is still required. See LIVE-SETUP.md. The Desktop OAuth flow is local-only; never expose personal Google credentials to public prototype visitors.
+
+## Hosted deployment
+See `DEPLOYMENT.md` for the GitHub + Render web service configuration. The public baseline is open; hosted live API requests require the private demo access key. The server binds to `0.0.0.0` on the assigned port in hosted mode and rejects requests from foreign browser origins. Google offline authorization uses the optional `npm run setup:hosted-google` export, and the server exchanges the refresh token only when approved live execution requires it. Host with a dedicated demo Google account; do not expose a personal mailbox. Actual hosting, AI inference and Google writes remain unverified.

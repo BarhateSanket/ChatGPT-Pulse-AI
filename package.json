@@ -1,0 +1,15 @@
+{
+  "name": "chatgpt-pulse-ai",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests.js",
+    "setup:live": "node scripts/live-setup.js",
+    "setup:google": "node scripts/live-setup.js --google-only",
+    "setup:hosted-google": "node scripts/live-setup.js --export-hosted"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
