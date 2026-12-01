@@ -1,0 +1,110 @@
+
+> chatgpt-pulse-ai@9.0.0 test
+> node --test tests.js
+
+TAP version 13
+# Subtest: CSV supports escaped quotes, commas and newlines
+ok 1 - CSV supports escaped quotes, commas and newlines
+  ---
+  duration_ms: 1.422979
+  type: 'test'
+  ...
+# Subtest: sample and max themes
+ok 2 - sample and max themes
+  ---
+  duration_ms: 0.210087
+  type: 'test'
+  ...
+# Subtest: fee grounded in two separate records
+ok 3 - fee grounded in two separate records
+  ---
+  duration_ms: 0.830845
+  type: 'test'
+  ...
+# Subtest: quotes exact substrings and distinct IDs
+ok 4 - quotes exact substrings and distinct IDs
+  ---
+  duration_ms: 0.216778
+  type: 'test'
+  ...
+# Subtest: limits and official sources
+ok 5 - limits and official sources
+  ---
+  duration_ms: 0.603572
+  type: 'test'
+  ...
+# Subtest: no fee without recurrence; dedupe and out-of-window exclusion
+ok 6 - no fee without recurrence; dedupe and out-of-window exclusion
+  ---
+  duration_ms: 0.866829
+  type: 'test'
+  ...
+# Subtest: reject manipulated fee
+ok 7 - reject manipulated fee
+  ---
+  duration_ms: 0.411862
+  type: 'test'
+  ...
+# Subtest: server rejects nonapproved action and unprepared action; no external action with missing credentials
+ok 8 - server rejects nonapproved action and unprepared action; no external action with missing credentials
+  ---
+  duration_ms: 65.634651
+  type: 'test'
+  ...
+# Subtest: positive fee feedback is not fee confusion
+ok 9 - positive fee feedback is not fee confusion
+  ---
+  duration_ms: 8.150628
+  type: 'test'
+  ...
+# Subtest: simulation requires explicit approval and appends rather than overwrites; no email sent
+ok 10 - simulation requires explicit approval and appends rather than overwrites; no email sent
+  ---
+  duration_ms: 1.149656
+  type: 'test'
+  ...
+# Subtest: OAuth uses PKCE, exact scopes and loopback redirect
+ok 11 - OAuth uses PKCE, exact scopes and loopback redirect
+  ---
+  duration_ms: 1.812557
+  type: 'test'
+  ...
+# Subtest: mocked live LLM + Google APIs: no writes before approval, revoke, append, draft, no send, no replay
+ok 12 - mocked live LLM + Google APIs: no writes before approval, revoke, append, draft, no send, no replay
+  ---
+  duration_ms: 81.840814
+  type: 'test'
+  ...
+# Subtest: source window, provenance and no stale starter records
+ok 13 - source window, provenance and no stale starter records
+  ---
+  duration_ms: 0.641328
+  type: 'test'
+  ...
+# Subtest: fee ranking adapts to input, and unsupported one-off candidates abstain
+ok 14 - fee ranking adapts to input, and unsupported one-off candidates abstain
+  ---
+  duration_ms: 0.671504
+  type: 'test'
+  ...
+# Subtest: paid feature bug alone does not establish confusion about Plus fee
+ok 15 - paid feature bug alone does not establish confusion about Plus fee
+  ---
+  duration_ms: 0.52345
+  type: 'test'
+  ...
+# Subtest: hosted public demo: secret required for all writes and LLM requests; foreign origin blocked
+ok 16 - hosted public demo: secret required for all writes and LLM requests; foreign origin blocked
+  ---
+  duration_ms: 15.916824
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 334.068436

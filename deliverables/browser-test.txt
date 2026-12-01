@@ -1,0 +1,1 @@
+v7 browser execution not verified. Node tests validate engine and mocked integrations; do not treat as a browser test or live receipt.
