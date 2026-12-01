@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+data/chatgpt_full_reviews.csv
+
+client_secret*.json
+credentials*.json
+
+!.env.example
+chatgpt-pulse-hosted-*.json
