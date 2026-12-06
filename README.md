@@ -59,7 +59,7 @@ Node.js 20+:
 npm start
 npm test
 ```
-Open http://localhost:8080. For live classification set `GROQ_API_KEY` privately in your environment. Use public data only. The Render service uses `PUBLIC_AI_DEMO=1`; 30-record batches, 64 fresh public batches/day by default, a single in-flight public batch, bounded in-memory result cache. Budget/cache reset at restart or UTC-day change. This is a prototype quota safeguard, not production rate limiting. Owner-only legacy Google endpoints retain their separate access control and are not used by the public approval interface.
+Open http://localhost:8080. For live classification set `GROQ_API_KEY` privately in your environment. Use public data only. The Render service uses `PUBLIC_AI_DEMO=1`; 15-record batches, 64 fresh public batches/day by default, a single in-flight public batch, bounded in-memory result cache. Budget/cache reset at restart or UTC-day change. This is a prototype quota safeguard, not production rate limiting. Owner-only legacy Google endpoints retain their separate access control and are not used by the public approval interface.
 
 CSV required columns: date (YYYY-MM-DD), review_text. Optional: review_id, rating, source_url, context_summary and provenance fields. The default assignment snapshot stays fixed, so new uploads should select an appropriate end date and window. No visitor API key or Google authorization required for the local workspace.
 
@@ -69,3 +69,7 @@ Source-level checks validate the supplied CSV, exact quotes, report constraints,
 
 ## Owner-supplied hosted walkthrough — 6 December 2026
 Ten screenshots were reviewed: the current hosted local-rule-based run displays 455 reviews, five themes, three fee evidence records, 222 words, six fee bullets, and a named successful local approval with an unsent draft. Earlier local entries remain in the history. This verifies the public UI walkthrough from owner-supplied images, not fresh Groq inference, n8n execution, actual Google writes, a rejection screenshot or refresh persistence. The image binaries are packaged for manual upload; the connector cannot transfer the attachment bytes. See [screenshots evidence index](screenshots/README.md).
+
+
+### Groq quota handling (6 December 2026)
+The provider returned HTTP 429 on the hosted demo. The classification batch size is now 15, with a 1,536-token completion budget and explicit provider retry timing. The daily public allowance remains 64 batches per process. These changes reduce per-request token pressure but do not restore exhausted Groq quotas. The UI labels configuration separately from live availability; local rule-based analysis remains an explicit alternative, not an AI result. Source-level consistency checks passed; successful live inference after this change has not yet been verified.
