@@ -7,3 +7,5 @@ Expected files: 01-local-review-intelligence.png, 02-local-weekly-pulse.png, 03-
 To reproduce locally: `npm install --no-save --package-lock=false playwright`, `npx playwright install chromium`, `node scripts/capture-evidence.mjs`.
 
 For external execution evidence, authorize the private n8n workflow, then save the actual appended Google Doc, created Gmail draft, and n8n execution result screenshots here. Do not include access tokens, credentials, personal email addresses, or unrelated browser tabs. No external screenshots are currently claimed.
+
+**Current capture status:** The first GitHub Actions run (47634046400) ended in failure before reporting any job steps. The job log endpoint returned no available log. The cause is not established, and no new browser PNGs have been verified in the repository. Historical screenshots supplied by the project owner on 1 Dec 2026 document the previous live Groq analysis and fee/pulse, not the updated UI or real Google execution.
