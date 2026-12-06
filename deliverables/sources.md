@@ -1,6 +1,6 @@
 # Official source catalog — 6 URLs
 
-Checked 1 December 2026. The selected Plus fee explainer uses links 2 and 3 only; other articles support alternative fee candidates.
+Catalog checked 1 December 2026. Selected fee explainer links 2 and 3 were re-opened and rechecked 6 December 2026; the other links retain the original catalog check date. The selected Plus fee explainer uses links 2 and 3 only; other articles support alternative fee candidates.
 
 1. [Google Play ChatGPT listing](https://play.google.com/store/apps/details?id=com.openai.chatgpt) — user-supplied copied reviews; not individual review permalink verification.
 2. [What is ChatGPT Plus?](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) — subscription benefits, usage limits and separate API billing.
