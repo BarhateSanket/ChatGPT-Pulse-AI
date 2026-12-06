@@ -1,15 +1,17 @@
-Weekly Product Pulse — ChatGPT | 2026-12-01
+<!-- Reproducible Groww local rule-based output, not live AI. -->
 
-Summary: 455 public feedback records in the trailing 12 weeks. Top themes: Response quality & features (243); Limits & chat continuity (98); App reliability & support (41). Counts are exclusive primary-theme assignments. Review dates: 2026-09-18 to 2026-11-30.
+Weekly Product Pulse — Groww | 2026-12-01
+
+Summary: 244 public feedback records in the trailing 12 weeks. Top themes: Features & experience (94); Trading & reliability (54); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.
 
 User quotes:
-- “Whenever I ask something, it gives me irrelevant answers instead of what I actually asked for.” [C009]
-- “I can't go for 30 minutes without running out of context window storage and having to make another chat with a summary of the old one.” [C013]
-- “Constantly crashes and stutters since the latest updates.” [C023]
+- “Groww is undoubtedly a great app with an excellent user experience.” [R001]
+- “few weeks back:This app is getting slow in execution.” [R003]
+- “also, my balance amount gets refunded every single day.” [R002]
 
-Key observation: ChatGPT Plus monthly subscription fee — included usage versus unlimited access: 3 distinct reviews (C268, C319, C373) meet the recurring billing-signal filter. Reviewers explicitly question paying for Plus while facing usage limits or additional upgrade prompts. Their reports do not establish erroneous billing. Voice is a secondary signal (38 primary labels). The sample is not representative; no week-on-week trend or voice adoption impact is inferred.
+Key observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) ask for clearer brokerage/charge visibility or describe unexpected net proceeds. Trade segment and exact deductions cannot always be verified. This is an education gap, not proof of billing errors. This sample is not representative; no week-on-week trend is inferred.
 
 Action ideas:
-1. Prioritize instruction-following and image-editing accuracy; measure successful task completion.
-2. Show context and feature limits earlier, with a reliable summary and continuation path.
-3. Monitor failed feature requests and provide recovery and escalation states. Explain included Plus allowances, reset times and optional paid alternatives at upgrade checkout and limit messages.
+1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.
+2. Investigate execution latency and instrument reliability metrics.
+3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.
