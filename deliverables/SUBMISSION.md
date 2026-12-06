@@ -17,3 +17,7 @@
 
 ## Verification limits
 Actual local storage logic and n8n source-level validation/branching were tested; n8n has not been imported or run in a real instance. Google append/draft still need owner consent and live verification. The current hosted UI is direct, with no Google credential fields. A 1 Dec owner screenshot evidenced earlier live Groq classification; fresh keyless inference remains independently unverified. Current automated browser screenshot job failed before reporting steps; see screenshots guide. Confirm ChatGPT satisfies Milestone 4 and whether local document/draft actions meet the minimum requirement.
+
+
+## Owner-supplied hosted walkthrough — 6 December 2026
+Ten screenshots were reviewed: the current hosted local-rule-based run displays 455 reviews, five themes, three fee evidence records, 222 words, six fee bullets, and a named successful local approval with an unsent draft. Earlier local entries remain in the history. This verifies the public UI walkthrough from owner-supplied images, not fresh Groq inference, n8n execution, actual Google writes, a rejection screenshot or refresh persistence. The image binaries are packaged for manual upload; the connector cannot transfer the attachment bytes. See [screenshots evidence index](../screenshots/README.md).
