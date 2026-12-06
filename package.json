@@ -1,6 +1,6 @@
 {
-  "name": "chatgpt-pulse-ai",
-  "version": "9.0.0",
+  "name": "signalledger-groww",
+  "version": "12.0.0",
   "private": true,
   "scripts": {
     "start": "node server.js",
