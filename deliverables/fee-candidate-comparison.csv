@@ -1,5 +1,3 @@
 id,name,count,ids
-"plus_allowance","ChatGPT Plus monthly subscription fee — included usage versus unlimited access","3","C268;C319;C373"
-"credits","Additional usage-credit charges for ChatGPT Work after included paid-plan limits","2","C086;C142"
-"duplicate","Duplicate ChatGPT subscriptions across billing platforms","1","C055"
-"renewal","Subscription renewal charge after cancellation","1","C217"
+"brokerage","Equity brokerage per executed order","3","R025,R173,R228"
+"dp","Depository participant (DP) charge","1","R046"
