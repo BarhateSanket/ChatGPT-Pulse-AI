@@ -24,3 +24,7 @@ Render status: live for redesigned commit 2588ca2c8017f131c310967a592bf96ea6b8c9
 Live Groq run verified earlier by owner screenshots on 1 Dec 2026.
 Both selected OpenAI Help Center links re-opened 6 Dec 2026.
 Not tested: actual Google consent, live document append, real Gmail draft, full visual browser render. No live external receipts were created in this audit.
+
+
+## Keyless public AI audit — 6 Dec 2026
+10/10 additional mocked handler checks passed: keyless status, unauthenticated classification reaches mocked Groq, cached result, daily budget, 30-record batch cap, cross-origin rejection, private prepare/reject/execute guards, public AI disable switch. The test harness substituted Node runtime primitives and mocked the provider; this is not a real network request. Latest public configuration deployment confirmed live by Render. Direct HTTP inspection was unavailable in the testing environment. Local deterministic baseline run and explicit approval/rejection executed against repository source and CSV, with local-only receipts in approved-local-run.json and approved-local-notes.md; no email sent and no actual Google writes. Live keyless Groq execution and real account writes still require verification.
