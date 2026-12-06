@@ -1,6 +1,6 @@
-# GrowthLens — approved local test evidence
+# GrowthLens — approved local source test evidence
 
-Executed source-level test against the Groww sample. Browser-style storage substituted with an in-memory test store. No external account writes.
+In-memory storage test only, no external account writes.
 
 # GrowthLens — Groww Review Log
 
@@ -10,7 +10,7 @@ Storage: workspace | LOCAL — document appended; unsent draft saved
 
 Weekly Product Pulse — Groww | 2026-12-01
 
-Summary: 244 public feedback records in the trailing 12 weeks. Top themes: Features & experience (94); Trading & reliability (54); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.
+Summary: 274 public feedback records in the trailing 12 weeks. Top themes: Features & experience (116); Trading & reliability (59); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.
 
 User quotes:
 - “Groww is undoubtedly a great app with an excellent user experience.” [R001]
@@ -44,7 +44,7 @@ Structured entry:
   "top_themes": [
     {
       "name": "Features & experience",
-      "count": 94,
+      "count": 116,
       "ids": [
         "R001",
         "R005",
@@ -139,12 +139,34 @@ Structured entry:
         "R238",
         "R241",
         "R242",
-        "R244"
+        "R244",
+        "R247",
+        "R248",
+        "R249",
+        "R250",
+        "R252",
+        "R253",
+        "R257",
+        "R258",
+        "R259",
+        "R260",
+        "R261",
+        "R262",
+        "R263",
+        "R264",
+        "R266",
+        "R267",
+        "R268",
+        "R269",
+        "R270",
+        "R271",
+        "R273",
+        "R274"
       ]
     },
     {
       "name": "Trading & reliability",
-      "count": 54,
+      "count": 59,
       "ids": [
         "R003",
         "R007",
@@ -199,7 +221,12 @@ Structured entry:
         "R213",
         "R219",
         "R221",
-        "R243"
+        "R243",
+        "R246",
+        "R255",
+        "R256",
+        "R265",
+        "R272"
       ]
     },
     {
@@ -243,7 +270,7 @@ Structured entry:
       ]
     }
   ],
-  "weekly_pulse": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 244 public feedback records in the trailing 12 weeks. Top themes: Features & experience (94); Trading & reliability (54); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.",
+  "weekly_pulse": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 274 public feedback records in the trailing 12 weeks. Top themes: Features & experience (116); Trading & reliability (59); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.",
   "identified_fee_issue": "Equity brokerage per executed order",
   "explanation_bullets": [
     "Brokerage is a fee charged for executing a trade; it is only one component of the total trading cost.",
