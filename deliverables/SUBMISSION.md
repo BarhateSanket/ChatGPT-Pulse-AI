@@ -2,7 +2,7 @@
 
 Product: Groww (Milestone 4 continuity). Public prototype: https://chatgpt-pulse-ai.onrender.com. Repository: https://github.com/BarhateSanket/ChatGPT-Pulse-AI. Both URLs retain the original project slug; application branding is GrowthLens.
 
-Analyze the included 274 Groww reviews (12-week snapshot ending 1 Dec 2026), inspect the five themes, top three, exact three quotes and brokerage evidence R025/R173/R228. Review the 155-word baseline pulse and six-bullet explanation, enter approver name, reject or approve, then export the saved Notes and unsent draft. Live Groq output can differ. No star ratings are present; text sentiment is rule-based.
+Analyze the included 659 Groww reviews (12-week snapshot ending 1 Dec 2026), inspect the five themes, top three, exact three quotes and brokerage evidence R025/R173/R228. Review the 167-word baseline pulse and six-bullet explanation, enter approver name, reject or approve, then export the saved Notes and unsent draft. Live Groq output can differ. No star ratings are present; text sentiment is rule-based.
 
 - [Weekly pulse](weekly-product-pulse.md)
 - [Fee explainer](fee-explainer.md)
