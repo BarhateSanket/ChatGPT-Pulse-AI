@@ -4,11 +4,11 @@
 https://chatgpt-pulse-ai.onrender.com
 
 ## Evaluator walkthrough
-1. Open the prototype and use the supplied 455-record ChatGPT review sample (12-week snapshot ending 1 December 2026). Live AI settings accept the privately provided demo key. Choose Generate with live AI; the public baseline is a separately labeled deterministic alternative.
+1. Open the prototype and use the supplied 455-record ChatGPT review sample (12-week snapshot ending 1 December 2026). Click Analyze Reviews; no private key is needed. The server uses Groq for fresh classification or a recent cache of identical AI batches. If unavailable, the separately labeled local analysis is an explicit alternative.
 2. Step 1: inspect at most five themes, the top three, three quotes and the recurring Plus fee evidence (C268, C319, C373).
 3. Step 2: review and download the weekly product pulse (maximum 250 words).
 4. Step 3: review six or fewer explanation bullets, two official sources and the last checked date.
-5. Step 4: select Live Google Docs & Gmail — connect in browser. The project owner must supply their Web OAuth client ID and blank Google Doc URL and grant consent. The client must authorize the hosted origin. Reject one run and check no writes. Analyze again, review both outputs, then approve the live actions. Verify the document and unsent draft in Google. Do not publish any access keys or tokens.
+5. Step 4: select Live Google Docs & Gmail — connect in browser. The project owner must supply their Web OAuth client ID and blank Google Doc URL and grant consent. The client must authorize the hosted origin. Reject one run and check no writes. Analyze again, review both outputs, then approve the live actions. Verify the document and unsent draft in Google. Do not publish provider keys or Google access tokens.
 6. Step 5: export the notes/receipts and draft, and download the current pulse, review CSV and source list. Capture the actual appended entry and Gmail draft. No email is sent automatically.
 
 ## Files
@@ -23,3 +23,6 @@ https://chatgpt-pulse-ai.onrender.com
 
 ## Scope and limitations
 ChatGPT is the owner-selected product; verify that it satisfies the latest Milestone 4 wording. User-supplied reviews are a November-heavy convenience sample, not independently authenticated individually. Three matched fee reviews are a recurring signal within the sample, not population prevalence. Function-based orchestration is not a standards-compliant MCP server. Live Groq analysis was demonstrated on 1 December 2026. The redesigned deployment is live. Actual Google consent and writes must still be verified before claiming full completion.
+
+## Public evaluator mode
+The hosted UI exposes a single **Analyze Reviews** action. `PUBLIC_AI_DEMO=1` permits keyless `/api/classify` calls only; server-owned Google write endpoints still require the existing owner authorization and are not exposed in the evaluator UI. Groq credentials remain on the server. Public requests accept up to 30 distinct review records per batch; a per-process daily budget (`PUBLIC_AI_DAILY_BATCHES`, default 64), single in-flight batch and bounded in-memory cache reduce quota abuse. The cache stores successful classification labels keyed by a hash of the exact model input, not the review text; cached results are explicitly labeled. The budget/cache reset on process restart or UTC day change; this is a demo safeguard, not durable production rate limiting. Live Google actions require the user's browser consent and approval, and no email is automatically sent. Public analysis can be disabled via `PUBLIC_AI_DEMO=0` if needed. If AI is unavailable, the user may explicitly choose labeled local analysis; there is no silent AI substitution.
