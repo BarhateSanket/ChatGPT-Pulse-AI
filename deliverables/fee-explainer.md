@@ -1,12 +1,14 @@
-ChatGPT Plus monthly subscription fee — included usage versus unlimited access
-- ChatGPT Plus is a recurring monthly subscription providing broader access to models and tools than the Free plan.
-- The subscription fee does not buy unlimited use of every feature. Model and feature limits can vary.
-- A usage allowance can be consumed at different rates depending on the model and complexity of the task.
-- When an applicable allowance is exhausted, eligible users may wait for the reset, change plans, or purchase additional credits for supported features.
-- Where the shared allowance is available, review remaining usage and reset timing under Settings > Usage. The shared ChatGPT and Codex allowance is being rolled out starting in December 2026.
-- Check the displayed offer and checkout total before buying anything extra. API usage is billed separately from a ChatGPT Plus subscription.
+# GrowthLens — Groww customer clarification
+
+Equity brokerage per executed order
+- Brokerage is a fee charged for executing a trade; it is only one component of the total trading cost.
+- For standard equity orders, the published brokerage schedule lists 0.1% or ₹20, whichever is lower, with a minimum charge subject to the small-trade rule.
+- Delivery sells may incur separate depository participant (DP) charges; intraday equity trades do not carry that DP fee.
+- Applicable taxes and regulatory charges may include STT, exchange charges, SEBI fees, stamp duty and GST, depending on the trade.
+- Gross trading profit is not the same as net profit after all applicable deductions.
+- Use the pricing schedule and calculator for estimates, then refer to the contract note for exact charges; pricing can vary by order and payment type.
 
 Official sources:
-https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus
-https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits
-Last checked: 2026-12-01
+https://groww.in/pricing
+https://groww.in/calculators/brokerage-calculator
+Last checked: 2026-12-06
