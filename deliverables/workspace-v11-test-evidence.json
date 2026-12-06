@@ -1,79 +1,47 @@
 {
-  "scope": "GrowthLens Groww migration; source-level checks with in-memory local persistence. No live AI or external account calls.",
+  "scope": "274-review expansion source checks; no live Groq or external account calls",
   "checks": [
     {
-      "name": "244 Groww records",
+      "name": "274 unique in-window Groww records",
       "pass": true
     },
     {
-      "name": "exclusive five themes",
+      "name": "Five themes sum to 274",
       "pass": true
     },
     {
-      "name": "three distinct exact quotes",
+      "name": "Three exact distinct quotes",
       "pass": true
     },
     {
-      "name": "top three",
+      "name": "Fee evidence unchanged",
       "pass": true
     },
     {
-      "name": "fee evidence IDs",
+      "name": "Output constraints",
       "pass": true
     },
     {
-      "name": "word and source limits",
+      "name": "Local rejection has no output",
       "pass": true
     },
     {
-      "name": "rating coverage",
+      "name": "Approved draft not sent",
       "pass": true
     },
     {
-      "name": "sentiment coverage",
+      "name": "Ratings not fabricated",
       "pass": true
     },
     {
-      "name": "rejection no writes",
-      "pass": true
-    },
-    {
-      "name": "approved draft correct and unsent",
-      "pass": true
-    },
-    {
-      "name": "approved document only",
-      "pass": true
-    },
-    {
-      "name": "duplicate blocked",
-      "pass": true
-    },
-    {
-      "name": "JS and DOM IDs",
-      "pass": true
-    },
-    {
-      "name": "AI label order",
-      "pass": true
-    },
-    {
-      "name": "separate Groww history",
-      "pass": true
-    },
-    {
-      "name": "n8n exact draft",
-      "pass": true
-    },
-    {
-      "name": "n8n approval branches",
+      "name": "Sentiment count",
       "pass": true
     }
   ],
   "analytics": {
-    "total": 244,
+    "total": 274,
     "rated": 0,
-    "unrated": 244,
+    "unrated": 274,
     "ratings": [
       0,
       0,
@@ -83,17 +51,17 @@
     ],
     "average": null,
     "sentiment": {
-      "positive": 65,
-      "negative": 83,
-      "mixed": 19,
-      "neutral_or_unclear": 77
+      "positive": 82,
+      "negative": 86,
+      "mixed": 20,
+      "neutral_or_unclear": 86
     },
     "perTheme": {
       "Features & experience": {
-        "positive": 44,
+        "positive": 59,
         "negative": 17,
-        "mixed": 3,
-        "neutral_or_unclear": 30
+        "mixed": 4,
+        "neutral_or_unclear": 36
       },
       "Payments & withdrawals": {
         "positive": 4,
@@ -103,18 +71,18 @@
       },
       "Trading & reliability": {
         "positive": 6,
-        "negative": 23,
+        "negative": 26,
         "mixed": 5,
-        "neutral_or_unclear": 20
+        "neutral_or_unclear": 22
       },
       "Support & resolution": {
         "positive": 4,
         "negative": 14,
         "mixed": 5,
-        "neutral_or_unclear": 10
+        "neutral_or_unclear": 11
       },
       "Pricing & charges": {
-        "positive": 7,
+        "positive": 9,
         "negative": 11,
         "mixed": 4,
         "neutral_or_unclear": 7
@@ -127,47 +95,47 @@
       },
       {
         "week": "2026-09-14",
-        "count": 12
+        "count": 15
       },
       {
         "week": "2026-09-21",
-        "count": 24
+        "count": 29
       },
       {
         "week": "2026-09-28",
-        "count": 11
+        "count": 12
       },
       {
         "week": "2026-10-05",
-        "count": 16
-      },
-      {
-        "week": "2026-10-12",
-        "count": 20
-      },
-      {
-        "week": "2026-10-19",
         "count": 19
       },
       {
+        "week": "2026-10-12",
+        "count": 23
+      },
+      {
+        "week": "2026-10-19",
+        "count": 20
+      },
+      {
         "week": "2026-10-26",
-        "count": 11
+        "count": 13
       },
       {
         "week": "2026-11-02",
-        "count": 14
+        "count": 17
       },
       {
         "week": "2026-11-09",
-        "count": 35
+        "count": 36
       },
       {
         "week": "2026-11-16",
-        "count": 38
+        "count": 42
       },
       {
         "week": "2026-11-23",
-        "count": 37
+        "count": 41
       },
       {
         "week": "2026-11-30",
@@ -178,8 +146,8 @@
   },
   "local_decisions": [
     {
-      "time": "2026-12-06T10:36:04.370Z",
-      "run_id": "growthlens-qa-reject",
+      "time": "2026-12-06T10:51:42.322Z",
+      "run_id": "growthlens-274-qa-reject",
       "approved_by": "QA test",
       "decision": "reject",
       "analysis_mode": "Local rule-based analysis",
@@ -196,8 +164,8 @@
       }
     },
     {
-      "time": "2026-12-06T10:36:04.370Z",
-      "run_id": "growthlens-qa-approve",
+      "time": "2026-12-06T10:51:42.322Z",
+      "run_id": "growthlens-274-qa-approve",
       "approved_by": "QA test",
       "decision": "approve",
       "analysis_mode": "Local rule-based analysis",
@@ -208,7 +176,7 @@
         "top_themes": [
           {
             "name": "Features & experience",
-            "count": 94,
+            "count": 116,
             "ids": [
               "R001",
               "R005",
@@ -303,12 +271,34 @@
               "R238",
               "R241",
               "R242",
-              "R244"
+              "R244",
+              "R247",
+              "R248",
+              "R249",
+              "R250",
+              "R252",
+              "R253",
+              "R257",
+              "R258",
+              "R259",
+              "R260",
+              "R261",
+              "R262",
+              "R263",
+              "R264",
+              "R266",
+              "R267",
+              "R268",
+              "R269",
+              "R270",
+              "R271",
+              "R273",
+              "R274"
             ]
           },
           {
             "name": "Trading & reliability",
-            "count": 54,
+            "count": 59,
             "ids": [
               "R003",
               "R007",
@@ -363,7 +353,12 @@
               "R213",
               "R219",
               "R221",
-              "R243"
+              "R243",
+              "R246",
+              "R255",
+              "R256",
+              "R265",
+              "R272"
             ]
           },
           {
@@ -407,7 +402,7 @@
             ]
           }
         ],
-        "weekly_pulse": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 244 public feedback records in the trailing 12 weeks. Top themes: Features & experience (94); Trading & reliability (54); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.",
+        "weekly_pulse": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 274 public feedback records in the trailing 12 weeks. Top themes: Features & experience (116); Trading & reliability (59); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.",
         "identified_fee_issue": "Equity brokerage per executed order",
         "explanation_bullets": [
           "Brokerage is a fee charged for executing a trade; it is only one component of the total trading cost.",
@@ -430,7 +425,7 @@
       },
       "draft": {
         "subject": "Weekly Product Pulse + Customer Clarification — Groww",
-        "body": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 244 public feedback records in the trailing 12 weeks. Top themes: Features & experience (94); Trading & reliability (54); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.\n\nReusable support snippet\nEquity brokerage per executed order\n- Brokerage is a fee charged for executing a trade; it is only one component of the total trading cost.\n- For standard equity orders, the published brokerage schedule lists 0.1% or ₹20, whichever is lower, with a minimum charge subject to the small-trade rule.\n- Delivery sells may incur separate depository participant (DP) charges; intraday equity trades do not carry that DP fee.\n- Applicable taxes and regulatory charges may include STT, exchange charges, SEBI fees, stamp duty and GST, depending on the trade.\n- Gross trading profit is not the same as net profit after all applicable deductions.\n- Use the pricing schedule and calculator for estimates, then refer to the contract note for exact charges; pricing can vary by order and payment type.\n\nOfficial sources:\nhttps://groww.in/pricing\nhttps://groww.in/calculators/brokerage-calculator\nLast checked: 2026-12-06"
+        "body": "Weekly Product Pulse — Groww | 2026-12-01\n\nSummary: 274 public feedback records in the trailing 12 weeks. Top themes: Features & experience (116); Trading & reliability (59); Payments & withdrawals (34). Counts are exclusive primary-theme assignments.\n\nUser quotes:\n- “Groww is undoubtedly a great app with an excellent user experience.” [R001]\n- “few weeks back:This app is getting slow in execution.” [R003]\n- “also, my balance amount gets refunded every single day.” [R002]\n\nKey observation: Equity brokerage per executed order: 3 distinct reviews (R025, R173, R228) Reviewers ask for clearer per-order cost breakdowns or describe unexpected net proceeds. These reports do not establish incorrect billing. This sample is not representative; no week-on-week trend is inferred.\n\nAction ideas:\n1. Prioritize repeated trading UX requests; validate chart controls and order flows with users.\n2. Investigate execution latency and instrument reliability metrics.\n3. Show transfer timelines and estimated brokerage, DP charges and taxes at the relevant confirmation screens.\n\nReusable support snippet\nEquity brokerage per executed order\n- Brokerage is a fee charged for executing a trade; it is only one component of the total trading cost.\n- For standard equity orders, the published brokerage schedule lists 0.1% or ₹20, whichever is lower, with a minimum charge subject to the small-trade rule.\n- Delivery sells may incur separate depository participant (DP) charges; intraday equity trades do not carry that DP fee.\n- Applicable taxes and regulatory charges may include STT, exchange charges, SEBI fees, stamp duty and GST, depending on the trade.\n- Gross trading profit is not the same as net profit after all applicable deductions.\n- Use the pricing schedule and calculator for estimates, then refer to the contract note for exact charges; pricing can vary by order and payment type.\n\nOfficial sources:\nhttps://groww.in/pricing\nhttps://groww.in/calculators/brokerage-calculator\nLast checked: 2026-12-06"
       },
       "receipt": {
         "append_to_doc": {
