@@ -8,5 +8,13 @@ function analyze(rows,{end='2026-12-01',weeks=12,aiLabels=null}={}){let data=cle
 function explainer(e){return e.identified_fee_issue?`${e.identified_fee_issue}\n${e.explanation_bullets.map(b=>'- '+b).join('\n')}\n\nOfficial sources:\n${e.source_links.join('\n')}\nLast checked: ${e.last_checked}`:'No supported recurring specific fee. More evidence is needed.';}
 function email(e){return {subject:'Weekly Product Pulse + Customer Clarification — ChatGPT',body:e.weekly_pulse+'\n\nReusable support snippet\n'+explainer(e)};}
 function simulateApproved(entry,approved,existing=[]){if(approved!==true)throw Error('Explicit approval required');if(!entry?.identified_fee_issue||new Set(entry.fee_evidence_ids||[]).size<2)throw Error('No recurring fee evidence');const draft=email(entry);const receipt={append_to_doc:{status:'simulated',entry_index:existing.length+1},create_email_draft:{status:'simulated',sent:false}};return [...existing,{time:new Date().toISOString(),mode:'local',status:'SIMULATED — notes appended; draft created',entry:JSON.parse(JSON.stringify(entry)),draft,receipt}];}
-const api={parseCSV,clean,analyze,explainer,email,words,THEMES,FEES,simulateApproved};if(typeof module!=='undefined')module.exports=api;else root.Pulse=api;
+function workspaceApproved(entry,approved,storage,key){
+ if(approved!==true)throw Error('Explicit approval required');
+ if(!entry?.identified_fee_issue||new Set(entry.fee_evidence_ids||[]).size<2||words(entry.weekly_pulse)>250||entry.top_themes?.length!==3||entry.explanation_bullets?.length>6||entry.source_links?.length!==2)throw Error('Valid reviewed outputs required');
+ const existing=JSON.parse(storage.getItem(key)||'[]');if(!Array.isArray(existing))throw Error('Workspace storage is invalid');
+ const item={time:new Date().toISOString(),mode:'workspace',status:'LOCAL — document appended; unsent draft saved',entry:JSON.parse(JSON.stringify(entry)),draft:email(entry),receipt:{append_to_doc:{status:'saved_locally',entry_index:existing.length+1},create_email_draft:{status:'saved_locally',sent:false}}};
+ const next=[...existing,item];storage.setItem(key,JSON.stringify(next));return next;
+}
+function workspaceDocument(logs){return '# ChatGPT Pulse Log\n\n'+logs.map((l,i)=>'## Entry '+(i+1)+' — '+l.entry.date+'\n\nStorage: '+l.mode+' | '+l.status+'\n\n'+l.entry.weekly_pulse+'\n\n'+explainer(l.entry)+'\n\nStructured entry:\n\n'+JSON.stringify(l.entry,null,2)).join('\n\n---\n\n');}
+const api={parseCSV,clean,analyze,explainer,email,words,THEMES,FEES,simulateApproved,workspaceApproved,workspaceDocument};if(typeof module!=='undefined')module.exports=api;else root.Pulse=api;
 })(globalThis);
