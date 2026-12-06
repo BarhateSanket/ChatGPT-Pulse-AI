@@ -6,16 +6,16 @@ Independent NextLeap Product Management Fellowship project (Milestone 5). Produc
 The original Render hostname and GitHub repository are retained to preserve existing deployment configuration and links; the application and submission are now GrowthLens, not ChatGPT review analysis.
 
 ## Run the prototype
-1. Open the prototype. Use the included 244 Groww Play Store reviews or upload a CSV with date and review_text columns.
+1. Open the prototype. Use the included 274 Groww Play Store reviews or upload a CSV with date and review_text columns.
 2. Click **Analyze Reviews** (Groq classification; no visitor key). If the provider quota is exhausted, explicitly choose the labeled local rule-based analysis.
 3. Inspect the five themes, top three, three real excerpts, sentiment, and recurring brokerage evidence.
 4. Review the weekly pulse and source-backed fee explanation. Enter an approver name and choose Approve & save or Reject.
 5. After approval, the workspace appends a structured entry to its local Notes document and saves an unsent email draft. Rejection records the decision without either output. Export the document, draft, receipts and optional n8n handoff.
 
 ## Data and fee issue
-244 owner-supplied public Groww Play Store reviews recovered from the owner's earlier Groww prototype (not another candidate's dataset). Observed dates: 8 Sep–30 Nov 2026; 12-week snapshot ending 1 Dec. All 244 are eligible, no star ratings were supplied; ratings are not inferred. Source links are listing links, not independently verified individual review permalinks. Sample is not representative.
+274 owner-supplied public Groww Play Store reviews 244 from the owner's earlier Groww prototype plus 30 eligible reviews from the latest owner-supplied paste (665 records inspected, 635 outside the fixed window; no duplicates retained). Observed dates: 8 Sep–30 Nov 2026; 12-week snapshot ending 1 Dec. All 274 are eligible, no star ratings were supplied; ratings are not inferred. Source links are listing links, not independently verified individual review permalinks. Sample is not representative.
 
-Baseline counts: Features & experience 94; Trading & reliability 54; Payments & withdrawals 34; Support & resolution 33; Pricing & charges 29. Sentiment is a transparent English keyword heuristic: positive 65, negative 83, mixed 19, neutral/unclear 77. No population trend is inferred.
+Baseline counts: Features & experience 116; Trading & reliability 59; Payments & withdrawals 34; Support & resolution 34; Pricing & charges 31. Sentiment is a transparent English keyword heuristic: positive 82, negative 86, mixed 20, neutral/unclear 86. No population trend is inferred.
 
 **Selected fee:** Equity brokerage per executed order. Three distinct reviews (R025, R173, R228) question charge transparency or net proceeds. One DP-charge review (R046) matches the alternative candidate. The workflow does not equate all deductions with brokerage or assume a billing error. The 155-word baseline pulse includes three exact customer excerpts and three actions. Six neutral fee bullets use Groww pricing and its brokerage calculator; checked 6 Dec 2026. The pricing/DP support and calculator pages differ on the displayed DP amount, so no fixed DP total is asserted. See [sources](deliverables/sources.md).
 
@@ -33,13 +33,13 @@ Import [the Groww n8n handoff workflow](n8n/chatgpt-pulse-handoff.json) (legacy 
 | Live prototype | [Render](https://chatgpt-pulse-ai.onrender.com) |
 | Weekly pulse | [Groww baseline](deliverables/weekly-product-pulse.md) |
 | Fee explanation | [Groww explainer](deliverables/fee-explainer.md) |
-| Reviews CSV | [244 records](data/reviews.csv) |
+| Reviews CSV | [274 records](data/reviews.csv) |
 | Appended entry | [Local source-test evidence](deliverables/approved-local-notes.md) |
 | Email draft | [Local source-test text](deliverables/approved-local-email-draft.txt) |
 | Fee evidence | [Exact review excerpts](deliverables/fee-evidence.csv) |
 | Sources | [Four URLs](deliverables/sources.md) |
 | n8n | [Workflow JSON](n8n/chatgpt-pulse-handoff.json) |
-| Test evidence | [17 source checks](deliverables/workspace-v11-test-evidence.json) |
+| Test evidence | [9 expansion checks](deliverables/workspace-v11-test-evidence.json) |
 | Submission checklist | [Guide](deliverables/SUBMISSION.md), [audit](deliverables/compliance-audit.md) |
 | Screenshots | [Evidence scope](screenshots/README.md) |
 
@@ -47,4 +47,4 @@ Import [the Groww n8n handoff workflow](n8n/chatgpt-pulse-handoff.json) (legacy 
 Node.js 20+; run npm start and open http://localhost:8080. Set GROQ_API_KEY privately for live inference. Run npm test for Groww regression checks. The hosted Render service retains its existing secrets and public-demo configuration. Use only public data, never secrets or private financial details. Optional review collection script targets com.nextbillion.groww.
 
 ## Verification limits
-17 source-level checks passed on the Groww migration, including exact data/quote counts, fee and report limits, named approval/rejection, no auto-send and n8n payload/branch validation. Full browser/hosted Groq and external n8n/Google execution remain to be demonstrated for Groww. Historical ChatGPT screenshots and prior execution claims are not Groww evidence. Actual local execution screenshots for the new version should replace them.
+9 source-level checks passed on the expanded Groww dataset; 17 earlier checks passed on the initial migration, including exact data/quote counts, fee and report limits, named approval/rejection, no auto-send and n8n payload/branch validation. Full browser/hosted Groq and external n8n/Google execution remain to be demonstrated for Groww. Historical ChatGPT screenshots and prior execution claims are not Groww evidence. Actual local execution screenshots for the new version should replace them.
