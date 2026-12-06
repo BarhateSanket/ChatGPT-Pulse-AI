@@ -1,0 +1,282 @@
+{
+  "name": "ChatGPT Pulse — private approval-gated Google handoff",
+  "nodes": [
+    {
+      "name": "Start private handoff",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "parameters": {
+        "formTitle": "ChatGPT Pulse — external tool handoff",
+        "formDescription": "Paste the JSON exported from the reviewed public prototype. Keep this test form private.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Reviewed payload JSON",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "chatgpt-pulse-private-handoff",
+          "buttonLabel": "Review"
+        }
+      },
+      "position": [
+        0,
+        0
+      ],
+      "id": "6a200000-0000-4000-8000-000000000001"
+    },
+    {
+      "name": "Validate handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const raw=$input.first().json['Reviewed payload JSON'];if(typeof raw!=='string'||raw.length>150000)throw Error('Paste the reviewed-handoff.json contents');const p=JSON.parse(raw),e=p.entry;const catalog=[{\"name\":\"ChatGPT Plus monthly subscription fee — included usage versus unlimited access\",\"bullets\":[\"ChatGPT Plus is a recurring monthly subscription providing broader access to models and tools than the Free plan.\",\"The subscription fee does not buy unlimited use of every feature. Model and feature limits can vary.\",\"A usage allowance can be consumed at different rates depending on the model and complexity of the task.\",\"When an applicable allowance is exhausted, eligible users may wait for the reset, change plans, or purchase additional credits for supported features.\",\"Where the shared allowance is available, review remaining usage and reset timing under Settings > Usage. The shared ChatGPT and Codex allowance is being rolled out starting in December 2026.\",\"Check the displayed offer and checkout total before buying anything extra. API usage is billed separately from a ChatGPT Plus subscription.\"],\"links\":[\"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus\",\"https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits\"],\"checked\":\"2026-12-01\"},{\"name\":\"Additional usage-credit charges for ChatGPT Work after included paid-plan limits\",\"bullets\":[\"Paid plans include a limited usage allowance for eligible Work and Codex tasks.\",\"After included usage is exhausted, eligible activity may automatically draw down a previously purchased credit balance.\",\"Additional credits are a separate pay-as-you-go purchase for supported features; they do not change the included allowance.\",\"If enabled and available, automatic reload purchases credits using your default payment method when your balance falls below the selected minimum, subject to your configured monthly reload cap.\",\"Depending on your account, you can wait for the allowance to reset, upgrade, or purchase eligible credits.\",\"Check Settings > Usage for balance, reset timing and available purchase controls. An add-credit prompt alone does not establish a completed charge.\"],\"links\":[\"https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits\",\"https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans\"],\"checked\":\"2026-12-01\"},{\"name\":\"Duplicate ChatGPT subscriptions across billing platforms\",\"bullets\":[\"ChatGPT subscriptions can be managed separately on the web, Apple App Store or Google Play.\",\"Check which platform manages an active subscription before buying another.\",\"Cancel on the original billing platform before moving to another one.\",\"If an Apple renewal failed, cancel the Apple subscription before subscribing elsewhere to avoid a later recovery charge.\",\"Use the account associated with the purchase when reviewing billing records.\",\"If duplicate charges appear, follow the applicable platform cancellation and refund guidance.\"],\"links\":[\"https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web\",\"https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription\"],\"checked\":\"2026-12-01\"},{\"name\":\"Subscription renewal charge after cancellation\",\"bullets\":[\"Cancel through the platform where the subscription was purchased.\",\"Cancel at least 24 hours before the next billing date to avoid the next renewal charge.\",\"Check the subscription status and next billing date after cancellation.\",\"If you subscribe on multiple platforms, each subscription may need separate cancellation.\",\"Refund eligibility and requests depend on the purchase platform.\",\"If a charge remains unexplained, contact support while signed into the associated account.\"],\"links\":[\"https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription\",\"https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web\"],\"checked\":\"2026-12-01\"}];if(!p.run_id||typeof p.run_id!=='string'||p.run_id.length>100||!e||typeof e.weekly_pulse!=='string'||e.weekly_pulse.trim().split(/\\s+/).length>250||!Array.isArray(e.top_themes)||e.top_themes.length!==3||!Array.isArray(e.fee_evidence_ids)||new Set(e.fee_evidence_ids).size<2)throw Error('Invalid reviewed report');const f=catalog.find(x=>x.name===e.identified_fee_issue);if(!f||JSON.stringify(e.explanation_bullets)!==JSON.stringify(f.bullets)||JSON.stringify(e.source_links)!==JSON.stringify(f.links)||e.last_checked!==f.checked)throw Error('Fee explanation must match catalog');const subject='Weekly Product Pulse + Customer Clarification — ChatGPT',body=e.weekly_pulse+'\\n\\nReusable support snippet\\n'+f.name+'\\n'+f.bullets.map(b=>'- '+b).join('\\n')+'\\n\\nOfficial sources:\\n'+f.links.join('\\n')+'\\nLast checked: '+f.checked;const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const form=[{fieldType:'html',html:'<h3>Exact Notes entry</h3><pre>'+esc(JSON.stringify(e,null,2))+'</pre><h3>Exact email draft</h3><p>'+esc(subject)+'</p><pre>'+esc(body)+'</pre>'},{fieldLabel:'Decision',fieldType:'dropdown',requiredField:true,fieldOptions:{values:[{option:'Approve'},{option:'Reject'}]}},{fieldLabel:'Approver name',fieldType:'text',requiredField:true}];return [{json:{run_id:p.run_id,analysis_mode:String(p.analysis_mode||'unspecified'),entry:e,subject,body,approval_form_json:JSON.stringify(form)}}];"
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "6a200000-0000-4000-8000-000000000002"
+    },
+    {
+      "name": "Approval gate",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "page",
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.approval_form_json }}",
+        "options": {
+          "formTitle": "Approve external actions?",
+          "formDescription": "Only approve after reading both exact payloads. No email is sent.",
+          "buttonLabel": "Record decision"
+        }
+      },
+      "position": [
+        440,
+        0
+      ],
+      "id": "6a200000-0000-4000-8000-000000000003"
+    },
+    {
+      "name": "Validate decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const d=$input.first().json,n=String(d['Approver name']||'').trim();if(!n||n.length>80||!['Approve','Reject'].includes(d.Decision))throw Error('Valid explicit decision and name required');const p=$('Validate handoff').first().json;return [{json:{...p,approved:d.Decision==='Approve',approver:n,decided_at:new Date().toISOString(),doc_text:'\\n\\n'+JSON.stringify({run_id:p.run_id,approved_by:n,approved_at:new Date().toISOString(),analysis_mode:p.analysis_mode,...p.entry},null,2)+'\\n'}}];"
+      },
+      "position": [
+        660,
+        0
+      ],
+      "id": "6a200000-0000-4000-8000-000000000004"
+    },
+    {
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a200000-0000-4000-8000-000000000080",
+              "leftValue": "={{ $json.approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        0
+      ],
+      "id": "6a200000-0000-4000-8000-000000000005"
+    },
+    {
+      "name": "Append Google Doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "documentURL": "REPLACE_WITH_YOUR_DEDICATED_GOOGLE_DOC_URL",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "object": "text",
+              "action": "insert",
+              "locationChoice": "endOfSegmentLocation",
+              "text": "={{ $('Validate decision').first().json.doc_text }}"
+            }
+          ]
+        }
+      },
+      "position": [
+        1100,
+        -100
+      ],
+      "id": "6a200000-0000-4000-8000-000000000006"
+    },
+    {
+      "name": "Create Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $('Validate decision').first().json.subject }}",
+        "emailType": "text",
+        "message": "={{ $('Validate decision').first().json.body }}",
+        "options": {}
+      },
+      "position": [
+        1320,
+        -100
+      ],
+      "id": "6a200000-0000-4000-8000-000000000007"
+    },
+    {
+      "name": "Approved result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "External actions completed",
+        "completionMessage": "={{ 'Document append and Gmail draft nodes completed. Inspect their actual API outputs in Executions. Run: ' + $('Validate decision').first().json.run_id }}",
+        "options": {}
+      },
+      "position": [
+        1540,
+        -100
+      ],
+      "id": "6a200000-0000-4000-8000-000000000008"
+    },
+    {
+      "name": "Rejected result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Rejected — no writes",
+        "completionMessage": "={{ 'Rejected by ' + $json.approver + '. No external write nodes executed.' }}",
+        "options": {}
+      },
+      "position": [
+        1100,
+        160
+      ],
+      "id": "6a200000-0000-4000-8000-000000000009"
+    }
+  ],
+  "connections": {
+    "Start private handoff": {
+      "main": [
+        [
+          {
+            "node": "Validate handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate handoff": {
+      "main": [
+        [
+          {
+            "node": "Approval gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval gate": {
+      "main": [
+        [
+          {
+            "node": "Validate decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate decision": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Append Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Google Doc": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Gmail draft": {
+      "main": [
+        [
+          {
+            "node": "Approved result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": []
+}
