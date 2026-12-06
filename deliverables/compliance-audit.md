@@ -30,3 +30,7 @@ Implementation uses function-based tool orchestration and explicit simulated app
 1. Connect the authorized demo Google account in the hosted UI; reject a reviewed run and verify no new document entry/draft.
 2. Analyze again, select live browser mode, review and approve. Verify real document and unsent draft, export current pulse and receipts, capture draft screenshot or text.
 3. Confirm product-selection requirement if instructor insists on Milestone 4.
+
+
+## Direct approval workspace (6 December 2026)
+Current public interface supersedes earlier Google setup instructions: Analyze Reviews → review outputs → Approve & save or Reject → export evidence. The built-in browser-local Notes document and unsent draft are persisted together only after explicit approval. Seven targeted source checks passed, including no writes on rejection, append rather than overwrite, draft persistence, export and removal of OAuth fields. These are local document/draft actions, not live Google Docs/Gmail writes. The external integration code remains optional for developers, not a public workflow requirement. Acceptance of local tools under the institute's minimum requirement and the Milestone 4 product selection remain to be confirmed.
