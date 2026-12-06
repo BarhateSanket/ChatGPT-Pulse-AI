@@ -1,12 +1,12 @@
-ChatGPT Plus monthly subscription fee — included usage versus unlimited access
-- ChatGPT Plus is a recurring monthly subscription providing broader access to models and tools than the Free plan.
-- The subscription fee does not buy unlimited use of every feature. Model and feature limits can vary.
-- A usage allowance can be consumed at different rates depending on the model and complexity of the task.
-- When an applicable allowance is exhausted, eligible users may wait for the reset, change plans, or purchase additional credits for supported features.
-- Where the shared allowance is available, review remaining usage and reset timing under Settings > Usage. The shared ChatGPT and Codex allowance is being rolled out starting in December 2026.
-- Check the displayed offer and checkout total before buying anything extra. API usage is billed separately from a ChatGPT Plus subscription.
+Equity brokerage per executed order
+- Brokerage is the execution fee; it is not the same as all deductions from a stock sale.
+- Standard resident equity brokerage is the lower of ₹20 or 0.1% per executed order; if below ₹5, the minimum is the lower of ₹5 or 2.5% of trade value.
+- Selling demat-held shares can also incur a separate DP charge: ₹16.5 Groww component plus ₹3.50 (male) or ₹3.25 (female) depository component, before GST; Groww waives its component for debit value below ₹100.
+- Intraday stock trades have no DP charge; statutory charges and applicable GST can still apply.
+- GST at 18% applies to brokerage and other specified charges; STT and applicable regulatory charges are separate. Special account or order pricing may differ.
+- Use the pricing schedule and trade/charges report to reconcile actual deductions; a review alone cannot establish which fee was charged.
 
 Official sources:
-https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus
-https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits
-Last checked: 2026-12-01
+https://groww.in/pricing
+https://groww.in/help/stocks/sx-reports/what-are-the-different-charges-mentioned-in-the-report
+Last checked: 2026-12-06
