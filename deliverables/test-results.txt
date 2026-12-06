@@ -1,19 +1,2 @@
-GrowthLens — Groww migration, 6 December 2026
-PASS 244 Groww records
-PASS exclusive five themes
-PASS three distinct exact quotes
-PASS top three
-PASS fee evidence IDs
-PASS word and source limits
-PASS rating coverage
-PASS sentiment coverage
-PASS rejection no writes
-PASS approved draft correct and unsent
-PASS approved document only
-PASS duplicate blocked
-PASS JS and DOM IDs
-PASS AI label order
-PASS separate Groww history
-PASS n8n exact draft
-PASS n8n approval branches
-17 source-level checks passed. New hosted inference and Google/n8n runtime not verified.
+GrowthLens — 274-review dataset expansion, 6 December 2026
+9 source-level checks passed: unique eligible rows, theme totals, distinct exact quotes, fee evidence, output limits, rejection without output, approved unsent draft, missing ratings, sentiment counts. Fresh browser/Groq/n8n/Google execution remains unverified.
