@@ -8,13 +8,29 @@ function analyze(rows,{end='2026-12-01',weeks=12,aiLabels=null}={}){let data=cle
 function explainer(e){return e.identified_fee_issue?`${e.identified_fee_issue}\n${e.explanation_bullets.map(b=>'- '+b).join('\n')}\n\nOfficial sources:\n${e.source_links.join('\n')}\nLast checked: ${e.last_checked}`:'No supported recurring specific fee. More evidence is needed.';}
 function email(e){return {subject:'Weekly Product Pulse + Customer Clarification — ChatGPT',body:e.weekly_pulse+'\n\nReusable support snippet\n'+explainer(e)};}
 function simulateApproved(entry,approved,existing=[]){if(approved!==true)throw Error('Explicit approval required');if(!entry?.identified_fee_issue||new Set(entry.fee_evidence_ids||[]).size<2)throw Error('No recurring fee evidence');const draft=email(entry);const receipt={append_to_doc:{status:'simulated',entry_index:existing.length+1},create_email_draft:{status:'simulated',sent:false}};return [...existing,{time:new Date().toISOString(),mode:'local',status:'SIMULATED — notes appended; draft created',entry:JSON.parse(JSON.stringify(entry)),draft,receipt}];}
-function workspaceApproved(entry,approved,storage,key){
- if(approved!==true)throw Error('Explicit approval required');
- if(!entry?.identified_fee_issue||new Set(entry.fee_evidence_ids||[]).size<2||words(entry.weekly_pulse)>250||entry.top_themes?.length!==3||entry.explanation_bullets?.length>6||entry.source_links?.length!==2)throw Error('Valid reviewed outputs required');
+function reviewAnalytics(rows){
+ const ratings=[0,0,0,0,0], sentiment={positive:0,negative:0,mixed:0,neutral_or_unclear:0}, byWeek={}, perTheme={};let unrated=0,totalStars=0;
+ const pos=/\b(?:love|excellent|amazing|great|helpful|useful|fantastic|awesome|best|good|perfect|impressive|thank you|works well|recommend)\b/gi;
+ const neg=/\b(?:hate|terrible|awful|worst|bad|useless|frustrat\w*|disappoint\w*|broken|crash\w*|fail\w*|incorrect|wrong|annoy\w*|unusable|refund|scam|greed\w*|not working|doesn.t work|can.t|cannot|problem\w*|error\w*)\b/gi;
+ for(const r of rows){const raw=String(r.rating??'').trim();const rate=/^[1-5](?:\.0+)?$/.test(raw)?Number(raw):null;if(rate){ratings[rate-1]++;totalStars+=rate;}else unrated++;
+ const t=String(r.review_text||'').replace(/\b(?:not|never|isn.t|wasn.t)\s+(?:very\s+)?(?:good|great|helpful|useful|excellent)\b/gi,' bad ');const p=(t.match(pos)||[]).length,n=(t.match(neg)||[]).length;const label=p&&n?'mixed':p?'positive':n?'negative':'neutral_or_unclear';sentiment[label]++;
+ const group=perTheme[r.theme]??(perTheme[r.theme]={positive:0,negative:0,mixed:0,neutral_or_unclear:0});group[label]++;
+ const d=new Date(r.date+'T00:00:00Z');if(Number.isFinite(d.getTime())){d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));const k=d.toISOString().slice(0,10);byWeek[k]=(byWeek[k]||0)+1;}}
+ const rated=rows.length-unrated;return {total:rows.length,rated,unrated,ratings,average:rated?totalStars/rated:null,sentiment,perTheme,weekly:Object.entries(byWeek).sort(([a],[b])=>a.localeCompare(b)).map(([week,count])=>({week,count})),method:'English keyword-based text sentiment; mixed when both signals occur; neutral_or_unclear means neither signal. Not an LLM sentiment prediction. Missing star ratings are never inferred.'};
+}
+function workspaceDecision(entry,decision,storage,key,{runId,approver,analysisMode}={}){
+ if(!['approve','reject'].includes(decision))throw Error('Explicit approval or rejection required');
+ approver=String(approver||'').trim();if(!approver||approver.length>80)throw Error('Enter an approver name (1–80 characters)');
+ if(typeof runId!=='string'||!runId||runId.length>100)throw Error('Run ID required');
  const existing=JSON.parse(storage.getItem(key)||'[]');if(!Array.isArray(existing))throw Error('Workspace storage is invalid');
- const item={time:new Date().toISOString(),mode:'workspace',status:'LOCAL — document appended; unsent draft saved',entry:JSON.parse(JSON.stringify(entry)),draft:email(entry),receipt:{append_to_doc:{status:'saved_locally',entry_index:existing.length+1},create_email_draft:{status:'saved_locally',sent:false}}};
+ if(existing.some(x=>x.run_id===runId))throw Error('This run has already been decided');
+ if(decision==='approve'&&(!entry?.identified_fee_issue||new Set(entry.fee_evidence_ids||[]).size<2||words(entry.weekly_pulse)>250||entry.top_themes?.length!==3||entry.explanation_bullets?.length>6||entry.source_links?.length!==2))throw Error('Valid reviewed outputs required');
+ const item={time:new Date().toISOString(),run_id:runId,approved_by:approver,decision,analysis_mode:String(analysisMode||'unspecified'),mode:'workspace',status:decision==='approve'?'LOCAL — document appended; unsent draft saved':'rejected'};
+ if(decision==='approve'){item.entry=JSON.parse(JSON.stringify(entry));item.draft=email(entry);item.receipt={append_to_doc:{status:'saved_locally',entry_index:existing.filter(x=>x.entry&&x.draft).length+1},create_email_draft:{status:'saved_locally',sent:false}};}else item.receipt={append_to_doc:{status:'not_executed'},create_email_draft:{status:'not_executed',sent:false}};
  const next=[...existing,item];storage.setItem(key,JSON.stringify(next));return next;
 }
-function workspaceDocument(logs){return '# ChatGPT Pulse Log\n\n'+logs.map((l,i)=>'## Entry '+(i+1)+' — '+l.entry.date+'\n\nStorage: '+l.mode+' | '+l.status+'\n\n'+l.entry.weekly_pulse+'\n\n'+explainer(l.entry)+'\n\nStructured entry:\n\n'+JSON.stringify(l.entry,null,2)).join('\n\n---\n\n');}
-const api={parseCSV,clean,analyze,explainer,email,words,THEMES,FEES,simulateApproved,workspaceApproved,workspaceDocument};if(typeof module!=='undefined')module.exports=api;else root.Pulse=api;
+// Compatibility for existing tests; public UI uses workspaceDecision with a named reviewer and run ID.
+function workspaceApproved(entry,approved,storage,key){if(approved!==true)throw Error('Explicit approval required');return workspaceDecision(entry,'approve',storage,key,{runId:'legacy-'+Date.now()+'-'+Math.random().toString(36).slice(2),approver:'Local test',analysisMode:'Local test'});}
+function workspaceDocument(logs){return '# ChatGPT Pulse Log\n\n'+logs.filter(l=>l.entry&&l.draft).map((l,i)=>'## Entry '+(i+1)+' — '+l.entry.date+'\n\nStorage: '+l.mode+' | '+l.status+'\n\n'+l.entry.weekly_pulse+'\n\n'+explainer(l.entry)+'\n\nStructured entry:\n\n'+JSON.stringify(l.entry,null,2)).join('\n\n---\n\n');}
+const api={parseCSV,clean,analyze,explainer,email,words,THEMES,FEES,simulateApproved,workspaceApproved,workspaceDocument,workspaceDecision,reviewAnalytics};if(typeof module!=='undefined')module.exports=api;else root.Pulse=api;
 })(globalThis);
