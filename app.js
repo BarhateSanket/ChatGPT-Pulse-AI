@@ -9,7 +9,7 @@ function decide(decision){if(locked||busy||!result||!$('approver').value.trim()|
 $('reject').onclick=()=>decide('reject');$('approve').onclick=()=>decide('approve');
 $('downloadPulse').onclick=()=>download('weekly-product-pulse.md',result.entry.weekly_pulse);$('downloadFee').onclick=()=>download('fee-explainer.md',Pulse.explainer(result.entry));$('downloadDocument').onclick=()=>download('growthlens-review-log.md',Pulse.workspaceDocument(logs),'text/markdown;charset=utf-8');$('downloadNotes').onclick=()=>download('notes-log.json',JSON.stringify(logs,null,2),'application/json');$('downloadEmail').onclick=()=>{let d=logs.filter(l=>l.draft).at(-1)?.draft;if(d)download('email-draft.eml','Subject: =?UTF-8?B?'+btoa(unescape(encodeURIComponent(d.subject)))+'?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'+d.body,'message/rfc822');};audit();
 
-const PALETTE=['#008f78','#d83b64','#159cc7','#e58b31','#8756ca'];
+const PALETTE=['#103e3c','#076784','#426b37','#b95032','#75a9b2'];
 function event(name,detail){events.push({time:new Date().toISOString(),name,detail});renderTimeline();}
 function renderTimeline(){const t=$('eventTimeline');t.replaceChildren();$('eventCount').textContent=events.length+' events';for(const e of events){const row=el('div',undefined,'timeline-row');row.append(el('time',new Date(e.time).toLocaleTimeString()),el('div',e.name+' — '+e.detail));t.append(row);}}
 const nodes=[
