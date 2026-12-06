@@ -1,0 +1,27 @@
+name: Collect additional Groww public reviews
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/collect-groww-reviews.yml'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install google-play-scraper==1.2.7
+      - run: python scripts/collect_reviews.py --target 500 --end 2026-12-01 --weeks 12 --out data/groww_full_reviews.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: groww-expanded-reviews
+          path: |
+            data/groww_full_reviews.csv
+            data/groww_full_reviews.collection.json
+          if-no-files-found: error
