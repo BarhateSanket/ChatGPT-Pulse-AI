@@ -1,37 +1,21 @@
-# Targeted verification — 6 December 2026
+SignalLedger Groww migration — 6 Dec 2026
+PASS 244 distinct Groww records
+PASS Groww source IDs
+PASS Five exclusive themes
+PASS Verbatim distinct quotes
+PASS Brokerage evidence
+PASS Report constraints
+PASS Rating and sentiment coverage
+PASS Reject does not append or draft
+PASS Local approved document and unsent draft
+PASS Duplicate run blocked
+PASS Local document excludes rejection
+PASS UI references match
+PASS Groq indices match Groww themes
+PASS New product storage namespace
+PASS n8n exact Groww handoff
+PASS External approval branches
+PASS External workflow inactive and credential free
+PASS 4–6 source URLs
 
-Executed against GitHub source retrieved from main, including the 455-record CSV. These are targeted JavaScript checks, not a full npm test or live browser session. Google network calls were mocked, including browser encoding helpers. Prior historical test logs are superseded for this targeted audit.
-
-PASS — 455 eligible records
-PASS — theme cap, conservation of counts, top three
-PASS — three distinct verbatim quotes in source CSV
-PASS — selected fee matches C268, C319, C373
-PASS — pulse ≤250 words and three action ideas
-PASS — explainer ≤6 bullets, two source links, checked date
-PASS — exact email subject and both outputs
-PASS — simulation refuses unapproved action
-PASS — simulation labeled; draft not sent
-PASS — simulation appends rather than replaces
-PASS — Google refuses unapproved request before network
-PASS — Google refuses expired consent before network
-PASS — approved mocked Google append uses exact structured entry followed by draft creation
-PASS — partial failure retains document receipt, no false Gmail success
-PASS — JavaScript syntax and HTML IDs
-PASS — assignment section order
-
-Baseline: 455 records; 222 words; 5 themes; 3 quotes (C009, C013, C023); fee evidence C268/C319/C373.
-Render status: live for redesigned commit 2588ca2c8017f131c310967a592bf96ea6b8c99e.
-Live Groq run verified earlier by owner screenshots on 1 Dec 2026.
-Both selected OpenAI Help Center links re-opened 6 Dec 2026.
-Not tested: actual Google consent, live document append, real Gmail draft, full visual browser render. No live external receipts were created in this audit.
-
-
-## Keyless public AI audit — 6 Dec 2026
-10/10 additional mocked handler checks passed: keyless status, unauthenticated classification reaches mocked Groq, cached result, daily budget, 30-record batch cap, cross-origin rejection, private prepare/reject/execute guards, public AI disable switch. The test harness substituted Node runtime primitives and mocked the provider; this is not a real network request. Latest public configuration deployment confirmed live by Render. Direct HTTP inspection was unavailable in the testing environment. Local deterministic baseline run and explicit approval/rejection executed against repository source and CSV, with local-only receipts in approved-local-run.json and approved-local-notes.md; no email sent and no actual Google writes. Live keyless Groq execution and real account writes still require verification.
-
-
-## Direct approval workspace (6 December 2026)
-Current public interface supersedes earlier Google setup instructions: Analyze Reviews → review outputs → Approve & save or Reject → export evidence. The built-in browser-local Notes document and unsent draft are persisted together only after explicit approval. Seven targeted source checks passed, including no writes on rejection, append rather than overwrite, draft persistence, export and removal of OAuth fields. These are local document/draft actions, not live Google Docs/Gmail writes. The external integration code remains optional for developers, not a public workflow requirement. Acceptance of local tools under the institute's minimum requirement and the Milestone 4 product selection remain to be confirmed.
-
-## Named approvals, analytics and n8n handoff (6 Dec 2026)
-13 additional source checks passed; details and executed local records in workspace-v11-test-evidence.json. No live n8n or Google network execution. 455/455 rating coverage accounted for (all missing); 455/455 sentiment and weekly counts conserved. Named reject records no document/draft; approval persists both; duplicate decision and empty name blocked. n8n handoff validation reproduced exact draft and approval/rejection branch wiring. GitHub Actions browser capture failed before steps; logs unavailable; screenshots not yet committed.
+18 executed source-level checks. No live provider or external Google calls. Browser test and full npm test not run here.
